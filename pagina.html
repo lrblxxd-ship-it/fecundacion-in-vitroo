@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto escolar STEAM III sobre la fecundación in vitro, su fundamento biológico, proceso, aplicaciones y bioética.">
+  <title>Fecundación in vitro | Ciencia que crea posibilidades</title>
+
+  <style>
+    :root {
+      --navy: #183b56;
+      --blue: #2f6f8f;
+      --teal: #8fc9c2;
+      --mint: #e8f4f1;
+      --cream: #fbf8f2;
+      --pink: #f3d8d6;
+      --ink: #253746;
+      --muted: #637582;
+      --white: #fff;
+      --shadow: 0 12px 32px rgba(24,59,86,.10);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251,248,242,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e6e2da;
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: .04em;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 17px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .navlinks a {
+      text-decoration: none;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .navlinks a:hover { color: var(--blue); }
+
+    .hero {
+      background: linear-gradient(120deg,#e8f4f1 0%,#fbf8f2 58%,#f3d8d6 100%);
+      padding: 82px 22px 72px;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 38px;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .78rem;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, 'Times New Roman', serif;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem,6vw,5rem);
+      margin: 14px 0 18px;
+    }
+
+    h2 {
+      font-size: clamp(2rem,4vw,3rem);
+      margin: 0 0 14px;
+    }
+
+    h3 {
+      font-size: 1.35rem;
+      margin: 0 0 10px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 620px;
+      color: #526875;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--navy);
+      color: white;
+      text-decoration: none;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-top: 14px;
+    }
+
+    .button:hover { background: var(--blue); }
+
+    .hero-art {
+      min-height: 310px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .cell {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 45% 40%,#fff 0 13%,#f3d8d6 14% 24%,#eaa9aa 25% 31%,#f7e7df 32% 60%,#b6dcd4 61% 100%);
+      box-shadow: var(--shadow);
+      position: relative;
+      border: 8px solid rgba(255,255,255,.75);
+    }
+
+    .cell:before, .cell:after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: #2f6f8f;
+    }
+
+    .cell:before {
+      width: 48px;
+      height: 48px;
+      left: 91px;
+      top: 87px;
+      box-shadow: 0 0 0 12px rgba(47,111,143,.13);
+    }
+
+    .cell:after {
+      width: 16px;
+      height: 16px;
+      left: 43px;
+      top: 55px;
+      box-shadow: 112px 96px 0 #8fc9c2,42px 128px 0 #8fc9c2,-10px 95px 0 #8fc9c2;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border: 2px dashed #8fc9c2;
+      border-radius: 50%;
+      transform: rotate(-24deg);
+    }
+
+    .section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 76px 22px;
+    }
+
+    .intro {
+      max-width: 760px;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e9e6df;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: #536674;
+    }
+
+    .number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .soft { background: var(--mint); }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .visual {
+      background: linear-gradient(145deg,#e8f4f1,#f3d8d6);
+      border-radius: var(--radius);
+      padding: 26px;
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+    }
+
+    .dna {
+      font-size: 4.5rem;
+      letter-spacing: .12em;
+      color: var(--blue);
+      font-weight: 700;
+      transform: rotate(-12deg);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5,1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .step {
+      background: white;
+      border-radius: 18px;
+      padding: 18px 14px;
+      border-top: 5px solid var(--teal);
+      box-shadow: var(--shadow);
+    }
+
+    .step b {
+      display: block;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: .92rem;
+      margin: 0;
+      color: #5a6b76;
+    }
+
+    .case {
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      padding: 34px;
+    }
+
+    .case h2, .case h3 { color: white; }
+    .case p { color: #e1edf1; }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+
+    .proscons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .pros { border-top: 5px solid #79b9a9; }
+    .cons { border-top: 5px solid #d69b9b; }
+
+    .mathbox {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      border: 1px solid #e9e6df;
+    }
+
+    .formbox {
+      background: white;
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      max-width: 700px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin: 14px 0 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd7d9;
+      border-radius: 12px;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      border: 0;
+      background: var(--navy);
+      color: white;
+      padding: 13px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    button:hover { background: var(--blue); }
+
+    #respuesta {
+      margin-top: 14px;
+      color: #23634f;
+      font-weight: 700;
+    }
+
+    .sources a {
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    footer {
+      background: #142f45;
+      color: #e5eff2;
+      padding: 30px 22px;
+      text-align: center;
+    }
+
+    footer small { color: #bfd0d7; }
+
+    @media(max-width:850px) {
+      .hero-inner, .split { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; }
+      .navlinks { justify-content: flex-start; }
+    }
+
+    @media(max-width:560px) {
+      .grid, .proscons, .steps { grid-template-columns: 1fr; }
+      .hero { padding-top: 55px; }
+      .section { padding: 55px 18px; }
+      .navlinks { gap: 10px; }
+      .navlinks a { font-size: .8rem; }
+      .cell { width: 190px; height: 190px; }
+      .cell:before { left: 66px; top: 62px; }
+      .cell:after {
+        left: 30px;
+        top: 40px;
+        box-shadow: 92px 78px 0 #8fc9c2,34px 105px 0 #8fc9c2,-8px 78px 0 #8fc9c2;
+      }
+      .orbit { width: 240px; height: 240px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <nav class="nav" aria-label="Menú principal">
+    <div class="brand">STEAM III · BIOLOGÍA + MATEMÁTICAS</div>
+
+    <div class="navlinks">
+      <a href="#inicio">Inicio</a>
+      <a href="#definicion">Definición</a>
+      <a href="#adn">ADN y ARN</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#aplicaciones">Aplicaciones</a>
+      <a href="#caso">Caso real</a>
+      <a href="#analisis">Análisis</a>
+      <a href="#matematicas">Matemáticas</a>
+      <a href="#bioetica">Bioética</a>
+      <a href="#opinion">Opinión</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- PORTADA -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+
+      <div>
+        <div class="eyebrow">Proyecto semestral · STEAM III · Grupo 2B</div>
+
+        <h1>Fecundación<br>in vitro</h1>
+
+        <p>
+          Una técnica de reproducción asistida que combina conocimientos
+          de biología, genética, medicina y tecnología para apoyar a personas
+          con dificultades para lograr un embarazo.
+        </p>
+
+        <div class="mathbox" style="margin-top:18px;padding:17px 20px">
+          <strong>Integrantes</strong>
+
+          <ul style="margin:7px 0 0;padding-left:20px">
+            <li>Jaretzy Olea Olea</li>
+            <li>Lucia Bravo Arcos</li>
+            <li>Nicole Arleth Angel Loaeza</li>
+            <li>Gonzalo Kinich Pakal Acevedo Canuto</li>
+          </ul>
+
+          <p style="margin:9px 0 0;font-size:.9rem">
+            Biología I · Matemáticas III<br>
+            Profesora: Ángela Ruiz<br>
+            Liceo Ibero Mexicano de Acapulco · 2.º de preparatoria
+          </p>
+        </div>
+
+        <a class="button" href="#definicion">Explorar el proyecto ↓</a>
+      </div>
+
+      <div class="hero-art" aria-label="Ilustración decorativa de una célula">
+        <div class="orbit"></div>
+        <div class="cell"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DEFINICIÓN -->
+  <section class="section" id="definicion">
+    <div class="eyebrow">01 · Conceptos básicos</div>
+
+    <h2>¿Qué es la fecundación in vitro?</h2>
+
+    <p class="intro">
+      La fecundación in vitro (FIV) es una técnica de reproducción asistida.
+      Consiste en unir un óvulo y un espermatozoide en un laboratorio.
+      Si se desarrolla un embrión, puede transferirse al útero para intentar
+      lograr un embarazo.
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <div class="number">1</div>
+        <h3>Se realiza fuera del cuerpo</h3>
+        <p>
+          La unión de las células reproductoras ocurre en un laboratorio,
+          no dentro del aparato reproductor.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="number">2</div>
+        <h3>Es una técnica médica</h3>
+        <p>
+          Forma parte de las tecnologías de reproducción asistida y requiere
+          acompañamiento de profesionales de salud.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="number">3</div>
+        <h3>No garantiza un embarazo</h3>
+        <p>
+          El resultado depende de distintos factores y puede ser necesario
+          más de un intento.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ADN Y ARN -->
+  <section class="section soft" id="adn">
+    <div class="split">
+
+      <div>
+        <div class="eyebrow">02 · Fundamento biológico</div>
+
+        <h2>¿Qué relación tiene con el ADN y el ARN?</h2>
+
+        <p>
+          El óvulo y el espermatozoide contienen ADN, que almacena la
+          información genética. Cada célula reproductora aporta 23
+          cromosomas. Al unirse, normalmente se forma un cigoto con
+          46 cromosomas.
+        </p>
+
+        <p>
+          Después de la fecundación, el cigoto comienza a dividirse.
+          El ADN se copia para que las nuevas células reciban la información
+          genética. El ARN participa en la expresión de esa información
+          y en la producción de proteínas necesarias para el funcionamiento
+          celular.
+        </p>
+      </div>
+
+      <div class="visual">
+        <div class="dna">A T<br> C G<br>G C<br>T A</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section class="section" id="proceso">
+    <div class="eyebrow">03 · Funcionamiento</div>
+
+    <h2>¿Cómo se realiza el proceso?</h2>
+
+    <p class="intro">
+      La FIV se desarrolla en varias etapas. El equipo médico supervisa
+      el procedimiento y adapta el tratamiento a cada caso.
+    </p>
+
+    <div class="steps">
+
+      <article class="step">
+        <b>01. Estimulación</b>
+        <p>
+          Se utilizan medicamentos para que los ovarios desarrollen varios
+          óvulos y se monitorea su maduración.
+        </p>
+      </article>
+
+      <article class="step">
+        <b>02. Obtención</b>
+        <p>
+          Los óvulos se recuperan mediante un procedimiento médico.
+        </p>
+      </article>
+
+      <article class="step">
+        <b>03. Fecundación</b>
+        <p>
+          En el laboratorio se unen los óvulos y los espermatozoides.
+          En algunos casos se utiliza ICSI.
+        </p>
+      </article>
+
+      <article class="step">
+        <b>04. Desarrollo</b>
+        <p>
+          Se observa la división celular y el desarrollo temprano
+          del embrión.
+        </p>
+      </article>
+
+      <article class="step">
+        <b>05. Transferencia</b>
+        <p>
+          Un embrión puede colocarse en el útero para intentar
+          que se implante.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- APLICACIONES -->
+  <section class="section soft" id="aplicaciones">
+    <div class="eyebrow">04 · Aplicaciones</div>
+
+    <h2>¿Para qué se utiliza?</h2>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Infertilidad</h3>
+        <p>
+          Puede ayudar cuando existen dificultades reproductivas,
+          como trompas de Falopio obstruidas o ciertos factores
+          de infertilidad masculina.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Reproducción asistida</h3>
+        <p>
+          Ofrece una alternativa médica para personas que requieren
+          apoyo para intentar conseguir un embarazo.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Estudio genético</h3>
+        <p>
+          En situaciones específicas pueden realizarse pruebas genéticas
+          a embriones para buscar determinadas alteraciones hereditarias,
+          con asesoría especializada.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CASO REAL -->
+  <section class="section" id="caso">
+    <div class="case">
+
+      <span class="tag">05 · Caso real documentado</span>
+
+      <h2>Louise Brown: un acontecimiento histórico</h2>
+
+      <p>
+        El 25 de julio de 1978 nació Louise Brown en Inglaterra.
+        Fue la primera persona nacida mediante fecundación in vitro.
+        Sus padres habían enfrentado problemas de infertilidad relacionados
+        con las trompas de Falopio obstruidas. El procedimiento fue
+        desarrollado por el ginecólogo Patrick Steptoe y el fisiólogo
+        Robert Edwards, junto con el trabajo de Jean Purdy.
+      </p>
+
+      <p>
+        Este nacimiento marcó un avance importante en la medicina
+        reproductiva y abrió el camino para el desarrollo de tratamientos
+        posteriores.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ANÁLISIS -->
+  <section class="section soft" id="analisis">
+    <div class="eyebrow">06 · Análisis crítico</div>
+
+    <h2>Ventajas, desventajas y limitaciones</h2>
+
+    <div class="proscons">
+
+      <article class="card pros">
+        <h3>Ventajas</h3>
+        <ul>
+          <li>Ofrece una opción para algunas causas de infertilidad.</li>
+          <li>Permite observar la fecundación y el desarrollo temprano
+            en el laboratorio.</li>
+          <li>En casos indicados, puede incluir pruebas genéticas específicas.</li>
+        </ul>
+      </article>
+
+      <article class="card cons">
+        <h3>Desventajas y limitaciones</h3>
+        <ul>
+          <li>Puede ser costosa y no está al alcance de todas las personas.</li>
+          <li>No siempre logra un embarazo y puede requerir varios intentos.</li>
+          <li>Puede implicar efectos secundarios, estrés y carga emocional.</li>
+          <li>Existen riesgos médicos que deben explicarse antes del tratamiento.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- BIOÉTICA -->
+  <section class="section" id="bioetica">
+    <div class="eyebrow">07 · Reflexión y responsabilidad</div>
+
+    <h2>Implicaciones bioéticas</h2>
+
+    <p class="intro">
+      La FIV plantea decisiones que deben tomarse con información,
+      respeto y responsabilidad. Algunos temas importantes son:
+    </p>
+
+    <div class="grid">
+
+      <article class="card">
+        <h3>Destino de los embriones</h3>
+        <p>
+          Se deben establecer acuerdos informados sobre la conservación,
+          donación o disposición de embriones que no se transfieren.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Privacidad genética</h3>
+        <p>
+          La información genética es personal y debe manejarse de forma
+          confidencial y segura.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Acceso y justicia</h3>
+        <p>
+          El costo y la disponibilidad de los tratamientos generan
+          preguntas sobre la igualdad de oportunidades.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MATEMÁTICAS -->
+  <section class="section soft" id="matematicas">
+    <div class="eyebrow">Matemáticas III · Integración STEAM</div>
+
+    <h2>Geometría, medidas y cálculos de la maqueta</h2>
+
+    <p class="intro">
+      Las figuras geométricas permiten construir y organizar las partes
+      de nuestra maqueta. Con sus medidas podemos aplicar fórmulas de
+      perímetro, área, superficie y volumen. Todas las medidas están
+      expresadas en centímetros (cm).
+    </p>
+
+    <div class="mathbox">
+      <h3>Tabla de figuras y medidas</h3>
+
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;text-align:left;font-size:.94rem">
+
+          <thead>
+            <tr style="background:#e8f4f1">
+              <th style="padding:10px">Figura</th>
+              <th style="padding:10px">Medidas registradas</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">Cubo</td>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">1.7 cm (arista)</td>
+            </tr>
+
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">Triángulo</td>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">3.7 cm; base 2.4 cm</td>
+            </tr>
+
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">Cilindro</td>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">1 cm; ancho 0.7 cm</td>
+            </tr>
+
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">Círculo</td>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">1 cm; ancho 0.7 cm</td>
+            </tr>
+
+            <tr>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">Rectángulo</td>
+              <td style="padding:10px;border-bottom:1px solid #e9e6df">3.3 cm × 2.7 cm</td>
+            </tr>
+
+            <tr>
+              <td style="padding:10px">Esfera</td>
+              <td style="padding:10px">Diámetro: 5 cm</td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:20px">
+
+      <article class="card">
+        <h3>Cubo</h3>
+        <p>Volumen: V = lado³</p>
+        <p><b>V = 1.7 × 1.7 × 1.7 = 4.913 cm³</b></p>
+        <p>
+          Área total: A = 6 × lado² = 6 × 1.7² =
+          <b>17.34 cm²</b>.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Rectángulo</h3>
+        <p>Área: A = base × altura</p>
+        <p><b>A = 3.3 × 2.7 = 8.91 cm²</b></p>
+        <p>
+          Perímetro: P = 2(largo + ancho) =
+          2(3.3 + 2.7) = <b>12 cm</b>.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Esfera</h3>
+        <p>Radio = diámetro ÷ 2 = 5 ÷ 2 = <b>2.5 cm</b>.</p>
+        <p>Volumen: V = ⁴⁄₃πr³ ≈ <b>65.45 cm³</b>.</p>
+        <p>Superficie: A = 4πr² ≈ <b>78.54 cm²</b>.</p>
+      </article>
+
+      <article class="card">
+        <h3>Triángulo</h3>
+        <p>Área: A = (base × altura) ÷ 2.</p>
+        <p>Con los datos: A = (2.4 × altura) ÷ 2.</p>
+        <p>
+          No se calcula un resultado numérico porque falta la altura.
+          Para el perímetro también faltan dos lados.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Cilindro</h3>
+        <p>Volumen: V = πr²h.</p>
+        <p>Área total: A = 2πr(r + h).</p>
+        <p>
+          Se registró 1 cm y 0.7 cm de ancho. Hace falta confirmar
+          cuál es la altura y si el ancho representa el diámetro.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>Círculo</h3>
+        <p>Área: A = πr².</p>
+        <p>Perímetro: P = 2πr.</p>
+        <p>
+          Se registraron 1 cm y 0.7 cm de ancho; falta confirmar
+          cuál medida corresponde al diámetro para realizar
+          el cálculo numérico.
+        </p>
+      </article>
+
+    </div>
+
+    <div class="mathbox" style="margin-top:18px">
+      <b>Relación con la FIV:</b>
+      la geometría no realiza la fecundación, pero permite diseñar
+      la maqueta a escala, calcular el espacio que ocupan sus piezas
+      y representar de forma visual las estructuras y etapas del proceso.
+    </div>
+
+    
+  </section>
+
+  <!-- FORMULARIO -->
+  <section class="section" id="opinion">
+    <div class="eyebrow">Participa</div>
+
+    <h2>¿Qué opinas sobre la FIV?</h2>
+
+    <p class="intro">
+      Este formulario de demostración permite elegir una respuesta
+      y mostrar una confirmación en la página. No guarda ni envía
+      datos personales.
+    </p>
+
+    <form class="formbox" id="opinionForm">
+
+      <label for="tema">
+        ¿Qué apartado te pareció más interesante?
+      </label>
+
+      <select id="tema" required>
+        <option value="">Selecciona una opción</option>
+        <option>Fundamento biológico y ADN/ARN</option>
+        <option>Proceso de fecundación in vitro</option>
+        <option>Aplicaciones médicas</option>
+        <option>Ventajas y limitaciones</option>
+        <option>Implicaciones bioéticas</option>
+      </select>
+
+      <label for="comentario">
+        Escribe una opinión (opcional)
+      </label>
+
+      <textarea id="comentario" placeholder="Tu opinión sobre lo que aprendiste..."></textarea>
+
+      <button type="submit">Enviar opinión</button>
+
+      <div id="respuesta" role="status" aria-live="polite"></div>
+
+    </form>
+  </section>
+
+ 
+
+   
+<section class="section sources" id="fuentes">
+  <div class="eyebrow">Fuentes de consulta</div>
+
+  <h2>Bibliografía</h2>
+
+  <ul>
+    <li>
+      MedlinePlus. (s. f.). 
+      <a href="https://medlineplus.gov/spanish/ency/article/007279.htm" target="_blank" rel="noopener">
+        Fecundación in vitro (FIV)
+      </a>.
+      Biblioteca Nacional de Medicina de los Estados Unidos.
+    </li>
+
+    <li>
+      MedlinePlus. (s. f.).
+      <a href="https://medlineplus.gov/spanish/assistedreproductivetechnology.html" target="_blank" rel="noopener">
+        Tecnología de reproducción asistida
+      </a>.
+      Biblioteca Nacional de Medicina de los Estados Unidos.
+    </li>
+
+    <li>
+      Instituto Nacional de Salud Infantil y Desarrollo Humano. (s. f.).
+      <a href="https://espanol.nichd.nih.gov/espanol/salud/temas/infertility/informacion/Pages/art.aspx" target="_blank" rel="noopener">
+        Técnicas de reproducción asistida
+      </a>.
+      Institutos Nacionales de Salud.
+    </li>
+
+    <li>
+      Mata-Miranda, M. M., y Vázquez-Zapién, G. J. (2018).
+      <a href="https://www.scielo.org.mx/scielo.php?pid=S0301-696X2018000400363&script=sci_arttext" target="_blank" rel="noopener">
+        La fecundación in vitro: Louise Brown, a cuatro décadas de su nacimiento
+      </a>.
+      Revista de Sanidad Militar.
+    </li>
+
+    <li>
+      El País. (2020).
+      <a href="https://elpais.com/elpais/2020/03/06/mamas_papas/1583486018_035212.html" target="_blank" rel="noopener">
+        Louise Brown, la primera bebé probeta
+      </a>.
+    </li>
+  </ul>
+</section>
+    
+
+
+</main>
+
+<footer>
+  <p><strong>Fecundación in vitro · Proyecto STEAM III</strong></p>
+  <small>Trabajo escolar de Biología I y Matemáticas III · 2026</small>
+</footer>
+
+<script>
+  document.getElementById('opinionForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const tema = document.getElementById('tema').value;
+
+    if (!tema) return;
+
+    document.getElementById('respuesta').textContent =
+      '¡Gracias! Tu respuesta sobre "' + tema + '" quedó registrada solo en esta demostración.';
+
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
